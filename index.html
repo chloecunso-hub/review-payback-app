@@ -27,6 +27,10 @@
     --warn:#C0392B;
     --shadow:0 1px 2px rgba(28,27,24,.04), 0 10px 28px rgba(28,27,24,.07);
     --r:16px;
+    /* 마스코트(곰) 팔레트 */
+    --m-body:#F7E9D7; --m-body2:#EFDCC4; --m-line:#8B6A4E; --m-ear:#F0A98F;
+    --m-blush:#EE9C86; --m-eye:#3B2C22; --m-teal:#0F766E; --m-star:#EFA82F;
+    --m-gate-bg:rgba(200,75,49,.075);
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -40,6 +44,9 @@
       --ok:#4ADE80; --ok-bg:#18261C; --ok-line:#2C4A35;
       --warn:#F87171;
       --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      --m-body:#EFE0CB; --m-body2:#E5D0B4; --m-line:#8A6647; --m-ear:#E8967C;
+      --m-blush:#E68D77; --m-eye:#33261D; --m-teal:#2BB3A6; --m-star:#F2B84B;
+      --m-gate-bg:rgba(240,115,88,.13);
     }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -58,6 +65,9 @@
   /* ---------- header ---------- */
   .hdr{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:14px 16px 13px; box-shadow:var(--shadow);}
   .hdr-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+  .brand-wrap{display:flex; align-items:center; gap:9px; min-width:0; flex:1 1 auto;}
+  .brand-badge{width:32px; height:32px; flex:0 0 auto; display:block;}
+  .brand-badge svg{width:32px; height:32px; display:block;}
   .brand{font-size:16px; font-weight:700; letter-spacing:-.01em; line-height:1.4; word-break:keep-all;}
   .today{font-size:12px; color:var(--muted); margin-top:3px; font-weight:500;}
   .icon-btn{
@@ -185,7 +195,11 @@
   .pb-item.paid .c-top .amt{color:var(--ok);}
   /* ---------- empty ---------- */
   .empty{background:var(--card); border:1px dashed var(--line); border-radius:var(--r); padding:28px 18px; text-align:center; color:var(--muted);}
-  .empty-emoji{font-size:30px; line-height:1;}
+  .empty-masc{
+    width:92px; height:92px; margin:0 auto 2px; border-radius:50%;
+    background:var(--m-gate-bg); display:flex; align-items:center; justify-content:center;
+  }
+  .empty-masc svg{width:80px; height:80px; display:block;}
   .empty-title{font-size:15px; font-weight:700; color:var(--ink); margin-top:9px;}
   .empty-desc{font-size:13px; margin-top:6px; line-height:1.7;}
   .empty .btn-primary{margin-top:14px; width:auto; padding:10px 18px; display:inline-block;}
@@ -287,12 +301,13 @@
     0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);}
     40%{transform:translateX(5px);} 60%{transform:translateX(-3px);} 80%{transform:translateX(2px);}
   }
-  .gate-lock{
-    width:52px; height:52px; margin:0 auto 13px; border-radius:16px;
-    background:var(--accent-soft); color:var(--accent);
+  .gate-masc{
+    width:88px; height:88px; margin:0 auto 11px; border-radius:28px;
+    background:var(--m-gate-bg);
     display:flex; align-items:center; justify-content:center;
   }
-  .gate-lock svg{width:25px; height:25px; display:block;}
+  .gate-masc svg{width:88px; height:88px; display:block;}
+  .masc-sprite{position:absolute; width:0; height:0; overflow:hidden;}
   .gate-title{font-size:16.5px; font-weight:700; letter-spacing:-.01em; line-height:1.4; word-break:keep-all;}
   .gate-desc{font-size:13px; color:var(--muted); margin-top:7px; line-height:1.7; word-break:keep-all;}
   .gate-form{margin-top:16px; text-align:left;}
@@ -312,13 +327,81 @@
   @media (min-width:560px){
     .app{padding-left:20px; padding-right:20px;}
   }
+  @media (max-width:359px){
+    .brand{font-size:15px;}
+    .today{font-size:11px;}
+  }
+  @media (max-width:339px){
+    .brand-badge{display:none;}
+  }
 </style>
 </head>
 <body class="gated">
+<svg class="masc-sprite" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+  <!-- 마스코트: 연필을 든 아기곰 -->
+  <g id="mascotArt">
+    <ellipse cx="60" cy="107" rx="29" ry="5.4" fill="var(--m-line)" opacity=".12"/>
+    <path d="M22 44q1.6-5.4 7-7-5.4-1.6-7-7-1.6 5.4-7 7 5.4 1.6 7 7z" fill="var(--m-star)"/>
+    <path d="M99 34q1.1-3.9 5-5-3.9-1.1-5-5-1.1 3.9-5 5 3.9 1.1 5 5z" fill="var(--m-star)" opacity=".85"/>
+    <circle cx="14" cy="66" r="2" fill="var(--m-star)" opacity=".6"/>
+    <circle cx="106" cy="52" r="1.6" fill="var(--m-star)" opacity=".55"/>
+    <!-- 몸통 -->
+    <path d="M60 72c15.2 0 26 10.2 26 22 0 7.6-5.4 12-14.6 12H48.6C39.4 106 34 101.6 34 94c0-11.8 10.8-22 26-22z" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="93" rx="15" ry="9.5" fill="var(--m-body2)"/>
+    <!-- 목수건 -->
+    <path d="M42 81c11 6 25 6 36 0l-4.2 12.4c-8.8 4.2-18.8 4.2-27.6 0z" fill="var(--m-teal)" stroke="var(--m-teal)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M60 94.2q1-3.4 4.4-4.4-3.4-1-4.4-4.4-1 3.4-4.4 4.4 3.4 1 4.4 4.4z" fill="var(--m-star)"/>
+    <!-- 귀 -->
+    <circle cx="38" cy="36" r="13.5" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.6"/>
+    <circle cx="82" cy="36" r="13.5" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.6"/>
+    <circle cx="38" cy="36" r="6.6" fill="var(--m-ear)"/>
+    <circle cx="82" cy="36" r="6.6" fill="var(--m-ear)"/>
+    <!-- 얼굴 -->
+    <circle cx="60" cy="56" r="27.5" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.6"/>
+    <ellipse cx="37.5" cy="63" rx="6.4" ry="4" fill="var(--m-blush)" opacity=".55"/>
+    <ellipse cx="82.5" cy="63" rx="6.4" ry="4" fill="var(--m-blush)" opacity=".55"/>
+    <ellipse cx="50" cy="53" rx="3.4" ry="4.1" fill="var(--m-eye)"/>
+    <ellipse cx="70" cy="53" rx="3.4" ry="4.1" fill="var(--m-eye)"/>
+    <circle cx="51.2" cy="51.4" r="1.15" fill="#fff" opacity=".95"/>
+    <circle cx="71.2" cy="51.4" r="1.15" fill="#fff" opacity=".95"/>
+    <ellipse cx="60" cy="66" rx="14" ry="9.8" fill="var(--m-body2)"/>
+    <ellipse cx="60" cy="61.5" rx="3.9" ry="2.9" fill="var(--m-line)"/>
+    <path d="M55 66.5q2.5 3.6 5 0q2.5 3.6 5 0" fill="none" stroke="var(--m-line)" stroke-width="1.9" stroke-linecap="round"/>
+    <!-- 연필 -->
+    <g transform="translate(92 80) rotate(24)">
+      <rect x="-4" y="-3" width="8" height="6" rx="2.4" fill="var(--m-teal)"/>
+      <rect x="-4" y="-24" width="8" height="22" fill="var(--accent)"/>
+      <path d="M-4 -24h8l-4 -9z" fill="var(--m-body)"/>
+      <path d="M-1.4 -30.5h2.8l-1.4 -3z" fill="var(--m-line)"/>
+      <path d="M-4 -24h8" stroke="var(--m-line)" stroke-width="1.4"/>
+    </g>
+    <!-- 앞발(연필 든 손) -->
+    <ellipse cx="86" cy="84" rx="7.6" ry="6.6" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.4" transform="rotate(-18 86 84)"/>
+  </g>
+  <symbol id="mascot" viewBox="0 0 120 120"><use href="#mascotArt"></use></symbol>
+  <!-- 헤더 미니 배지용 얼굴 -->
+  <symbol id="mascot-badge" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.4"/>
+    <circle cx="19.5" cy="21" r="7.4" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.2"/>
+    <circle cx="44.5" cy="21" r="7.4" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.2"/>
+    <circle cx="19.5" cy="21" r="3.4" fill="var(--m-ear)"/>
+    <circle cx="44.5" cy="21" r="3.4" fill="var(--m-ear)"/>
+    <circle cx="32" cy="34" r="16.5" fill="var(--m-body)" stroke="var(--m-line)" stroke-width="2.2"/>
+    <ellipse cx="21.6" cy="38.2" rx="3.6" ry="2.4" fill="var(--m-blush)" opacity=".6"/>
+    <ellipse cx="42.4" cy="38.2" rx="3.6" ry="2.4" fill="var(--m-blush)" opacity=".6"/>
+    <ellipse cx="25.6" cy="32.6" rx="2.5" ry="3" fill="var(--m-eye)"/>
+    <ellipse cx="38.4" cy="32.6" rx="2.5" ry="3" fill="var(--m-eye)"/>
+    <circle cx="26.5" cy="31.4" r=".85" fill="#fff"/>
+    <circle cx="39.3" cy="31.4" r=".85" fill="#fff"/>
+    <ellipse cx="32" cy="41.4" rx="8.6" ry="6" fill="var(--m-body2)"/>
+    <ellipse cx="32" cy="38.1" rx="2.6" ry="2" fill="var(--m-line)"/>
+    <path d="M28.5 41.4q1.75 2.5 3.5 0q1.75 2.5 3.5 0" fill="none" stroke="var(--m-line)" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="gate-card">
-    <div class="gate-lock" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none"/></svg>
+    <div class="gate-masc" aria-hidden="true">
+      <svg viewBox="0 0 120 120" role="presentation"><use href="#mascot"></use></svg>
     </div>
     <div class="gate-title" id="gateTitle">체험단 리뷰 일정 페이백 관리</div>
     <div class="gate-desc">구매자 전용 앱이에요.<br>안내받은 입장 코드를 입력해 주세요.</div>
@@ -335,9 +418,12 @@
 <div class="app">
   <header class="hdr">
     <div class="hdr-top">
-      <div>
-        <div class="brand">체험단 리뷰 일정 페이백 관리</div>
-        <div class="today" id="todayLabel">&nbsp;</div>
+      <div class="brand-wrap">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 64 64" role="presentation"><use href="#mascot-badge"></use></svg></span>
+        <div>
+          <div class="brand">체험단 리뷰 일정 페이백 관리</div>
+          <div class="today" id="todayLabel">&nbsp;</div>
+        </div>
       </div>
       <button class="icon-btn" id="btnMenu" type="button" aria-label="설정과 백업">⋯</button>
     </div>
@@ -512,7 +598,7 @@
 
     <div class="menu-sec">
       <div class="menu-sec-t">앱 정보</div>
-      <div class="menu-sec-d" id="appInfo">체험단 리뷰 일정 페이백 관리 v1.2<br>오프라인 단일 파일 · 저장 위치: 이 브라우저</div>
+      <div class="menu-sec-d" id="appInfo">체험단 리뷰 일정 페이백 관리 v1.3<br>오프라인 단일 파일 · 저장 위치: 이 브라우저</div>
     </div>
   </div>
 </div>
@@ -805,8 +891,9 @@
       +   '</div>'
       + '</article>';
   }
+  var MASCOT = '<svg viewBox="0 0 120 120" role="presentation"><use href="#mascot"></use></svg>';
   function emptyHTML(title, desc) {
-    return '<div class="empty"><div class="empty-emoji">🗂️</div>'
+    return '<div class="empty"><div class="empty-masc" aria-hidden="true">' + MASCOT + '</div>'
       + '<div class="empty-title">' + esc(title) + '</div>'
       + '<div class="empty-desc">' + desc + '</div>'
       + '<button class="btn-primary accent" type="button" data-act="add">＋ 캠페인 추가</button></div>';
